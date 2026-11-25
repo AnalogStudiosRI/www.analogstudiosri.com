@@ -1,12 +1,7 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
 import { Temporal } from "temporal-polyfill";
-import {
-  escapeHtmlAttribute,
-  formatDateTime,
-  slugifyer,
-  toTimestampInSeconds,
-} from "#services/util.ts";
+import { formatDateTime, slugifyer, toTimestampInSeconds } from "#services/util.ts";
 
 const epochSeconds = (instant: string): number =>
   Temporal.Instant.from(instant).epochMilliseconds / 1000;
@@ -30,15 +25,6 @@ describe("Util service", () => {
 
     it("should slugify an event title", () => {
       assert.strictEqual(slugifyer("BLISS RI 2026 (DAY 1)"), "bliss-ri-2026-day-1");
-    });
-  });
-
-  describe("escapeHtmlAttribute", () => {
-    it("should escape special characters in an HTML attribute", () => {
-      assert.strictEqual(
-        escapeHtmlAttribute(`Analog & "Studios" <'Rhode Island'>`),
-        "Analog &amp; &quot;Studios&quot; &lt;&#39;Rhode Island&#39;&gt;",
-      );
     });
   });
 

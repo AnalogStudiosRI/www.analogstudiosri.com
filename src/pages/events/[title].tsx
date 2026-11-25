@@ -43,7 +43,10 @@ export default class EventDetailsPage extends HTMLElement {
                 <p>Event Title: {this.#event?.title}</p>
                 <p>Event Date: {formatDateTime(this.#event?.startTime)}</p>
                 <p>Event Info:</p>
-                <p style="color: var(--color-primary)">{this.#event?.description}</p>
+                <div
+                  style="color: var(--color-primary)"
+                  innerHTML={this.#event?.description ?? ""}
+                ></div>
               </div>
             </div>
           </div>

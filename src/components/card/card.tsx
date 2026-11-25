@@ -1,6 +1,7 @@
 import type { Artist } from "#services/artists.ts";
 import type { Album } from "#services/albums.ts";
 import { slugifyer } from "#services/util.ts";
+
 interface Details {
   imagePath: string;
   headingText: string;
@@ -76,7 +77,7 @@ export class CardComponent extends HTMLElement {
                       headingText
                     )}
                   </h3>
-                  <p>{bodyText}</p>
+                  <div innerHTML={bodyText}></div>
                 </div>
               </div>
             </div>

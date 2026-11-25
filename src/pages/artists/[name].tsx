@@ -1,7 +1,6 @@
 import { modelArtist, modelAlbum } from "#components/card/card.tsx";
 import { getAlbumsByArtistId } from "#services/albums.ts";
 import { getArtists, getArtistById } from "#services/artists.ts";
-import { escapeHtmlAttribute } from "#services/util.ts";
 import type { Artist } from "#services/artists.ts";
 import type { Album } from "#services/albums.ts";
 // TODO: import alias (#) does not seem to work here with WCC
@@ -56,7 +55,7 @@ export default class ArtistDetailsPage extends HTMLElement {
         <>
           <h2>Albums by {this.#artist.name}</h2>
           {this.#albums.map((album) => (
-            <as-card details={escapeHtmlAttribute(JSON.stringify(modelAlbum(album)))}></as-card>
+            <as-card details={JSON.stringify(modelAlbum(album))}></as-card>
           ))}
         </>
       );
@@ -87,14 +86,14 @@ export default class ArtistDetailsPage extends HTMLElement {
               </div>
 
               <div class="col-xs-8 details-card">
-                <as-card details={escapeHtmlAttribute(JSON.stringify(rest))}></as-card>
+                <as-card details={JSON.stringify(rest)}></as-card>
               </div>
             </div>
 
             <div class="card-row hidden-md-up mobile-container">
               <h4>{this.#artist.name}</h4>
               <img class="mobile-image" src={this.#artist.imageUrl} alt={this.#artist.name} />
-              <p>{this.#artist.bio}</p>
+              <div innerHTML={this.#artist.bio}></div>
             </div>
 
             {this.#getAlbumsForArtist()}

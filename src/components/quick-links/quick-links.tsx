@@ -24,8 +24,9 @@ export default class QuickLinks extends HTMLElement {
 
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
-      this.render();
     }
+
+    this.render();
   }
 
   selectOption(event: Event) {

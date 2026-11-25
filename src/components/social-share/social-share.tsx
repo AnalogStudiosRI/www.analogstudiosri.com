@@ -13,6 +13,9 @@ type ShareConfig = HTMLWebSocialShareElement["share"];
 declare global {
   namespace JSX {
     interface IntrinsicElements {
+      "web-social-share": {
+        show?: boolean;
+      };
       "as-social-share": {
         show?: boolean;
         share?: ShareConfig;

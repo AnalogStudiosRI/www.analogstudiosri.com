@@ -1,6 +1,6 @@
 import { getAlbums } from "#services/albums.ts";
 import type { Album } from "#services/albums.ts";
-import { slugifyer, escapeHtmlAttribute } from "#services/util.ts";
+import { slugifyer } from "#services/util.ts";
 import { modelAlbum } from "#components/card/card.tsx";
 // TODO: import alias (#) does not seem to work here with WCC
 // import '#components/card/card.tsx';
@@ -31,21 +31,17 @@ export default class AlbumsPage extends HTMLElement {
                 <p>Quick Links</p>
                 <as-quick-links
                   label="Select Album"
-                  links={escapeHtmlAttribute(
-                    JSON.stringify(
-                      this.#albums.map((album) => ({
-                        route: `/albums/${slugifyer(album.title)}/`,
-                        label: album.title,
-                      })),
-                    ),
+                  links={JSON.stringify(
+                    this.#albums.map((album) => ({
+                      route: `/albums/${slugifyer(album.title)}/`,
+                      label: album.title,
+                    })),
                   )}
                 ></as-quick-links>
               </div>
               <div class="albums-cards-list">
                 {this.#albums.map((album) => (
-                  <as-card
-                    details={escapeHtmlAttribute(JSON.stringify(modelAlbum(album)))}
-                  ></as-card>
+                  <as-card details={JSON.stringify(modelAlbum(album))}></as-card>
                 ))}
               </div>
             </div>
