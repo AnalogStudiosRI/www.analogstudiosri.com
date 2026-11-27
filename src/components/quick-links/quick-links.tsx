@@ -2,7 +2,7 @@ declare global {
   namespace JSX {
     interface IntrinsicElements {
       "as-quick-links": {
-        links: Link[];
+        links: string;
         label: string;
       };
     }
@@ -24,8 +24,9 @@ export default class QuickLinks extends HTMLElement {
 
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
-      this.render();
     }
+
+    this.render();
   }
 
   selectOption(event: Event) {
@@ -45,15 +46,12 @@ export default class QuickLinks extends HTMLElement {
 
   render() {
     const { links } = this;
-    const optionsListHtml = [{ route: "default", label: this.label }, ...links]
-      .map((link) => {
-        return `<option value="${link.route}">${link.label}</option>`;
-      })
-      .join("\n");
 
     return (
       <select name="quick-links-dropdown" onchange={this.selectOption}>
-        {optionsListHtml}
+        {[{ route: "default", label: this.label }, ...links].map((link) => (
+          <option value={link.route}>{link.label}</option>
+        ))}
       </select>
     );
   }

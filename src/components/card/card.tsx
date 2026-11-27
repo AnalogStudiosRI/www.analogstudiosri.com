@@ -1,12 +1,21 @@
 import type { Artist } from "#services/artists.ts";
 import type { Album } from "#services/albums.ts";
 import { slugifyer } from "#services/util.ts";
+
 interface Details {
   imagePath: string;
   headingText: string;
   bodyText: string;
   imageAltText: string;
   link: string;
+}
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      "as-card": { details: string };
+    }
+  }
 }
 
 // TODO: should fix file hosting HTTPS at the source
@@ -47,16 +56,6 @@ export class CardComponent extends HTMLElement {
     }
 
     const { imagePath, imageAltText, bodyText, headingText, link } = this.#details;
-    const detailsHeadingLink = !link
-      ? headingText
-      : `
-        <a href="${link}" title="Visit ${headingText}">
-          ${headingText}
-        </a>
-      `;
-
-    // TODO: # private references don't work with WCC?
-    // https://github.com/AnalogStudiosRI/www.analogstudiosri.com/issues/20
     return (
       <div class="container as-card">
         <div class="row">
@@ -69,8 +68,16 @@ export class CardComponent extends HTMLElement {
                 </div>
 
                 <div class="media-body">
-                  <h3 class="media-heading">{detailsHeadingLink}</h3>
-                  <p>{bodyText}</p>
+                  <h3 class="media-heading">
+                    {link ? (
+                      <a href={link} title={`Visit ${headingText}`}>
+                        {headingText}
+                      </a>
+                    ) : (
+                      headingText
+                    )}
+                  </h3>
+                  <div innerHTML={bodyText}></div>
                 </div>
               </div>
             </div>

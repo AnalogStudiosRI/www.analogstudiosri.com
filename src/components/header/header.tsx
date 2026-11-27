@@ -1,6 +1,15 @@
 import styles from "./header.module.css";
 import "../navigation/navigation.tsx";
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      /* eslint-disable-next-line @typescript-eslint/no-empty-object-type */
+      "as-header": {};
+    }
+  }
+}
+
 export default class Header extends HTMLElement {
   connectedCallback() {
     this.render();
