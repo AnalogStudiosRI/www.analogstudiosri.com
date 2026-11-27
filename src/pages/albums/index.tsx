@@ -51,3 +51,5 @@ export default class AlbumsPage extends HTMLElement {
     );
   }
 }
+
+export const staticExport = true;
