@@ -14,7 +14,8 @@ declare global {
   namespace JSX {
     interface IntrinsicElements {
       "web-social-share": {
-        show?: boolean;
+        show: HTMLWebSocialShareElement["show"];
+        children?: unknown;
       };
       "as-social-share": {
         show?: boolean;
