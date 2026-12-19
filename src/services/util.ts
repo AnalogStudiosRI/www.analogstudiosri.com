@@ -9,17 +9,6 @@ function slugifyer(str: string): string {
     .replace(/[^a-z0-9-]/g, "");
 }
 
-// we have a lot of inconsistent formatting in our API data
-// should clean it up, ideally
-function escapeHtmlAttribute(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/'/g, "&#39;");
-}
-
 function toTimestampInSeconds(dateTime: string): number {
   let instant: Temporal.Instant;
 
@@ -56,4 +45,4 @@ function formatDateTime(timestampInSeconds: number | undefined): string {
   return `${date}, ${time}`.toUpperCase();
 }
 
-export { slugifyer, escapeHtmlAttribute, toTimestampInSeconds, formatDateTime };
+export { slugifyer, toTimestampInSeconds, formatDateTime };

@@ -1,6 +1,15 @@
 import { Temporal } from "temporal-polyfill";
 import styles from "./footer.module.css";
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      /* eslint-disable-next-line @typescript-eslint/no-empty-object-type */
+      "as-footer": {};
+    }
+  }
+}
+
 export default class Footer extends HTMLElement {
   STARTING_YEAR = 2007;
   currentYear = Temporal.Now.plainDateTimeISO("America/New_York").year;
